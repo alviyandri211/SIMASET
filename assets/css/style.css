@@ -1,0 +1,242 @@
+/**
+ * File        : assets/css/style.css
+ * Deskripsi   : Stylesheet kustom bertema Universitas IPWIJA untuk mempercantik
+ *               tampilan navbar, logo, widget jam real-time, kartu ringkasan,
+ *               tabel responsif, dan form pada aplikasi SIMASET.
+ */
+
+:root {
+    --ipwija-navy-dark: #072859;
+    --ipwija-navy: #0c3b7e;
+    --ipwija-blue: #1557b0;
+    --ipwija-soft: #edf3fc;
+    --ipwija-emerald: #147a52;
+    --ipwija-emerald-soft: #e8f7f0;
+}
+
+body {
+    background: linear-gradient(180deg, #eef3fa 0%, #f7f9fc 45%, #f3f6fb 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: #1e293b;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+/* Navbar utama dengan gradasi biru khas Universitas IPWIJA */
+.navbar-ipwija {
+    background: linear-gradient(135deg, var(--ipwija-navy-dark) 0%, var(--ipwija-navy) 55%, var(--ipwija-blue) 100%);
+    box-shadow: 0 4px 18px rgba(7, 40, 89, 0.22);
+}
+
+/* Wadah lingkaran putih agar logo IPWIJA tampil tajam dan kontras */
+.logo-ipwija-wrap {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    padding: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+    flex-shrink: 0;
+}
+
+.logo-ipwija-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.brand-title {
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    line-height: 1.15;
+    font-size: 1.25rem;
+}
+
+.brand-subtitle {
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.2;
+}
+
+/* Widget jam sekarang bergaya glassmorphism di sisi kanan navbar */
+.clock-widget {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    border-radius: 0.85rem;
+    padding: 0.45rem 0.9rem;
+    color: #ffffff;
+    backdrop-filter: blur(6px);
+    min-width: 185px;
+}
+
+.clock-date {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.85);
+    line-height: 1.2;
+}
+
+.clock-time-row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+}
+
+/* Titik indikator aktif pada jam real-time */
+.clock-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #4ade80;
+    box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+    animation: pulse-dot 2s infinite;
+    flex-shrink: 0;
+}
+
+@keyframes pulse-dot {
+    0% {
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+    }
+}
+
+/* Kartu ringkasan statistik di halaman utama */
+.stat-card {
+    border: none;
+    border-radius: 1rem;
+    background-color: #ffffff;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+}
+
+.stat-card-pengguna {
+    border-left: 4px solid var(--ipwija-navy);
+}
+
+.stat-card-produk {
+    border-left: 4px solid var(--ipwija-emerald);
+}
+
+.stat-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.stat-icon-pengguna {
+    background-color: var(--ipwija-soft);
+    color: var(--ipwija-navy);
+}
+
+.stat-icon-produk {
+    background-color: var(--ipwija-emerald-soft);
+    color: var(--ipwija-emerald);
+}
+
+/* Kartu utama tabel dan form */
+.card-simaset {
+    border: none;
+    border-radius: 1rem;
+    background-color: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    overflow: hidden;
+}
+
+.card-simaset .card-header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e9eef5;
+}
+
+.form-card-pengguna {
+    border-top: 4px solid var(--ipwija-navy);
+}
+
+.form-card-produk {
+    border-top: 4px solid var(--ipwija-emerald);
+}
+
+/* Gaya tabel responsif agar rapi di desktop maupun mobile */
+.table-simaset thead th {
+    background-color: #f4f7fc;
+    color: var(--ipwija-navy);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1px solid #dfe7f3;
+    white-space: nowrap;
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+}
+
+.table-simaset tbody td {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    border-color: #eef2f7;
+}
+
+.badge-id {
+    background-color: var(--ipwija-soft);
+    color: var(--ipwija-navy);
+    font-weight: 600;
+    padding: 0.35em 0.65em;
+    border-radius: 0.5rem;
+}
+
+.btn-ipwija {
+    background-color: var(--ipwija-navy);
+    border-color: var(--ipwija-navy);
+    color: #ffffff;
+}
+
+.btn-ipwija:hover,
+.btn-ipwija:focus {
+    background-color: var(--ipwija-navy-dark);
+    border-color: var(--ipwija-navy-dark);
+    color: #ffffff;
+}
+
+.text-ipwija {
+    color: var(--ipwija-navy) !important;
+}
+
+/* Fokus input form lebih halus */
+.form-control:focus {
+    border-color: var(--ipwija-blue);
+    box-shadow: 0 0 0 0.2rem rgba(21, 87, 176, 0.16);
+}
+
+/* Footer ringkas di bagian bawah halaman */
+.footer-simaset {
+    font-size: 0.82rem;
+    color: #64748b;
+    border-top: 1px solid #e2e8f0;
+    background-color: rgba(255, 255, 255, 0.7);
+}
